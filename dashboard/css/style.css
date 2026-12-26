@@ -478,3 +478,32 @@ padding: 14px;
 }
 
 } 
+.live-clock {
+text-align: right;
+background: var(--surface);
+border: 1px solid var(--border);
+padding: 10px 14px;
+border-radius: 12px;
+margin-bottom: 20px;
+}
+
+.live-clock #currentTime {
+color: var(--gold);
+font-size: 20px;
+font-weight: bold;
+letter-spacing: 1px;
+}
+
+.live-clock #currentDate {
+color: var(--text);
+font-size: 11px;
+margin-top: 5px;
+}
+
+.live-clock span {
+display: block;
+color: var(--muted);
+font-size: 9px;
+margin-top: 5px;
+letter-spacing: 1px;
+}
