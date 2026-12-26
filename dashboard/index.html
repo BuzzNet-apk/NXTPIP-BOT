@@ -185,5 +185,32 @@ themeToggle.addEventListener("click", function() {
     }
 });
 </script>
+    <script>
+function updateUgandaClock() {
+    const now = new Date();
+
+    const time = new Intl.DateTimeFormat("en-UG", {
+        timeZone: "Africa/Kampala",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    }).format(now);
+
+    const date = new Intl.DateTimeFormat("en-UG", {
+        timeZone: "Africa/Kampala",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(now);
+
+    document.getElementById("currentTime").textContent = time;
+    document.getElementById("currentDate").textContent = date;
+}
+
+updateUgandaClock();
+setInterval(updateUgandaClock, 1000);
+    </script>
 </body>
 </html>
