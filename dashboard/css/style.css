@@ -319,3 +319,34 @@ margin-left: 10px;
 .theme-toggle:hover {
 opacity: 0.8;
 }
+body.light-mode {
+background: #f4f5fa;
+color: #171725;
+}
+
+body.light-mode .card {
+background: #ffffff;
+border: 1px solid #e3e5ef;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .topbar {
+background: #ffffff;
+border-bottom: 1px solid #e3e5ef;
+}
+
+body.light-mode .main-nav a {
+background: #ffffff;
+color: #55556a;
+border-color: #e3e5ef;
+}
+
+body.light-mode .muted {
+color: #77778a;
+}
+
+body.light-mode .theme-toggle {
+background: #ffffff;
+color: #6d28d9;
+border-color: #6d28d9;
+}
