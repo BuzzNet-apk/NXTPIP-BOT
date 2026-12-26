@@ -120,3 +120,44 @@ body {
     margin-top: 7px;
     font-size: 17px;
 }
+.markets {
+    margin-bottom: 25px;
+}
+
+.markets > h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.markets > p {
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.market-card span {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.market-card h3 {
+    margin: 12px 0 7px;
+    font-size: 18px;
+}
+
+.market-card p {
+    font-size: 11px;
+}
+
+.market-card {
+    transition: border-color 0.2s ease;
+}
+
+.market-card:hover {
+    border-color: var(--purple);
+}
