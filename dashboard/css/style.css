@@ -1,0 +1,47 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #08080d;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+:root {
+    --background: #08080d;
+    --surface: #12121b;
+    --purple: #7c3aed;
+    --gold: #d4af37;
+    --text: #ffffff;
+    --muted: #9292a3;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid #252535;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.purple {
+    color: var(--purple);
+}
+
+.muted {
+    color: var(--muted);
+}
