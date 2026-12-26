@@ -161,3 +161,56 @@ body {
 .market-card:hover {
     border-color: var(--purple);
 }
+.bot-controls {
+    margin-bottom: 30px;
+}
+
+.bot-controls > h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.bot-controls > p {
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.control-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.control-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.control-info p {
+    font-size: 12px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.control-buttons button {
+    flex: 1;
+    padding: 12px 5px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 11px;
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.start-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.pause-btn {
+    background: #d4af37;
+    color
