@@ -80,3 +80,43 @@ body {
     background: #ff5555;
     border-radius: 50%;
 }
+.overview {
+    margin-bottom: 25px;
+}
+
+.overview > h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.overview > p {
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.account-card {
+    background: linear-gradient(135deg, #171323, #12121b);
+    border-color: #493078;
+}
+
+.account-card > h2 {
+    font-size: 34px;
+    margin: 12px 0 22px;
+}
+
+.account-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid #30283e;
+    padding-top: 17px;
+}
+
+.account-details span {
+    font-size: 12px;
+}
+
+.account-details h3 {
+    margin-top: 7px;
+    font-size: 17px;
+}
