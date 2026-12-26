@@ -157,15 +157,28 @@
     <script>
 const themeToggle = document.getElementById("themeToggle");
 
+// Load saved theme
+const savedTheme = localStorage.getItem("nxtpip-theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    themeToggle.textContent = "🌙 Dark Mode";
+} else {
+    themeToggle.textContent = "☀️ Light Mode";
+}
+
+// Switch and save theme
 themeToggle.addEventListener("click", function() {
     document.body.classList.toggle("light-mode");
 
     if (document.body.classList.contains("light-mode")) {
+        localStorage.setItem("nxtpip-theme", "light");
         themeToggle.textContent = "🌙 Dark Mode";
     } else {
+        localStorage.setItem("nxtpip-theme", "dark");
         themeToggle.textContent = "☀️ Light Mode";
     }
 });
-    </script>
+</script>
 </body>
 </html>
