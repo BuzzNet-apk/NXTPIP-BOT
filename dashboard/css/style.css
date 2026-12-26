@@ -214,3 +214,20 @@ body {
 .pause-btn {
     background: #d4af37;
     color
+.signals {
+    margin-bottom: 30px;
+}
+
+.signals > h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.signals > p {
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.signal-header {
+    display: flex;
+    justify-content: space-between;
