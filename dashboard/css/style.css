@@ -304,3 +304,18 @@ body {
     color: var(--gold);
     border-color: var(--gold);
 }
+.theme-toggle {
+background: var(--surface);
+color: var(--gold);
+border: 1px solid var(--gold);
+padding: 10px 14px;
+border-radius: 20px;
+font-size: 12px;
+font-weight: bold;
+cursor: pointer;
+margin-left: 10px;
+}
+
+.theme-toggle:hover {
+opacity: 0.8;
+}
