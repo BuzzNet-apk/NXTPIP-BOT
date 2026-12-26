@@ -231,3 +231,47 @@ body {
 .signal-header {
     display: flex;
     justify-content: space-between;
+.activity {
+    margin-bottom: 30px;
+}
+
+.activity > h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.activity > p {
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.activity-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.activity-dot {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.activity-item h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.activity-item p {
+    font-size: 11px;
+    line-height: 1.5;
+}
