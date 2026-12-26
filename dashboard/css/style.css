@@ -507,3 +507,16 @@ font-size: 9px;
 margin-top: 5px;
 letter-spacing: 1px;
 }
+.market-price {
+    font-size: 22px;
+    margin-top: 12px;
+    color: var(--text);
+    letter-spacing: 1px;
+}
+
+.price-change {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
