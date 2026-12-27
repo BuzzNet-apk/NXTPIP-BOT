@@ -236,10 +236,21 @@ function setFeedStatus(feedId, status, message) {
 }
 
 // Keep every feed unverified until real validation is completed.
-setFeedStatus("eurusdFeedStatus", "", "🟡 UNVERIFIED");
-setFeedStatus("xauusdFeedStatus", "", "🟡 UNVERIFIED");
-setFeedStatus("btcusdFeedStatus", "", "🟡 UNVERIFIED");
-setFeedStatus("nas100FeedStatus", "", "🟡 UNVERIFIED");
+function validatePrice(price) {
+    const value = Number(price);
+
+    return Number.isFinite(value) && value > 0;
+}
+
+function checkMarketPrice(price, feedId) {
+    if (!validatePrice(price)) {
+        setFeedStatus(feedId, "rejected", "🔴 INVALID PRICE");
+        return false;
+    }
+
+    setFeedStatus(feedId, "", "🟡 UNVERIFIED");
+    return true;
+}
     </script>
 </body>
 </html>
