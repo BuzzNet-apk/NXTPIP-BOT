@@ -61,6 +61,8 @@
     <p id="zeroTest">Checking...</p>
     <p id="invalidTest">Checking...</p>
     <p id="timestampTest">Checking...</p>
+    <p id="staleTest">Checking...</p>
+    <p id="futureTest">Checking...</p>        
 </div>
             <section class="markets" id="markets"> 
             <h2>Market Watch</h2>
@@ -288,6 +290,15 @@ document.getElementById("invalidTest").textContent =
 document.getElementById("timestampTest").textContent =
     "Timestamp validation: " +
     (validateTimestamp(new Date().toISOString()) ? "PASS ✅" : "FAIL ❌");
+document.getElementById("staleTest").textContent =
+    "Stale data rejection: " +
+    (!validateTimestamp(new Date(Date.now() - 300000).toISOString())
+    ? "PASS ✅" : "FAIL ❌");
+
+document.getElementById("futureTest").textContent =
+    "Future data rejection: " +
+    (!validateTimestamp(new Date(Date.now() + 300000).toISOString())
+    ? "PASS ✅" : "FAIL ❌");
 </script>
 </body>
 </html>
