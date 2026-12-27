@@ -249,7 +249,17 @@ function validatePrice(price) {
     const value = Number(price);
     return Number.isFinite(value) && value > 0;
 }
+function validateTimestamp(timestamp, maxAgeSeconds = 120) {
+    const feedTime = new Date(timestamp).getTime();
 
+    if (!Number.isFinite(feedTime)) {
+        return false;
+    }
+
+    const age = (Date.now() - feedTime) / 1000;
+
+    return age >= 0 && age <= maxAgeSeconds;
+}
 function checkMarketPrice(price, feedId) {
     if (!validatePrice(price)) {
         setFeedStatus(feedId, "rejected", "🔴 INVALID PRICE");
