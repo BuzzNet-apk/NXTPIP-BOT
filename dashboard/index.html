@@ -313,6 +313,13 @@ document.getElementById("futureTest").textContent =
     "Future data rejection: " +
     (!validateTimestamp(new Date(Date.now() + 300000).toISOString())
     ? "PASS ✅" : "FAIL ❌");
+document.getElementById("validCandleTest").textContent =
+    "Valid candle: " +
+    (validateCandle(100, 110, 95, 105) ? "PASS ✅" : "FAIL ❌");
+
+document.getElementById("invalidCandleTest").textContent =
+    "Invalid candle: " +
+    (!validateCandle(100, 95, 90, 105) ? "PASS ✅" : "FAIL ❌");
 </script>
 </body>
 </html>
