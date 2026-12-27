@@ -251,6 +251,16 @@ function checkMarketPrice(price, feedId) {
     setFeedStatus(feedId, "", "🟡 UNVERIFIED");
     return true;
 }
+     function checkMarketPrice(price, feedId) {
+    if (!validatePrice(price)) {
+        setFeedStatus(feedId, "rejected", "🔴 INVALID PRICE");
+        return false;
+    }
+
+    setFeedStatus(feedId, "", "🟡 UNVERIFIED");
+    return true;
+}
+    </script>   
     </script>
 </body>
 </html>
