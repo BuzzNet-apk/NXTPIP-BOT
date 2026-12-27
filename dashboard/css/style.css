@@ -531,3 +531,17 @@ letter-spacing: 1px;
     font-weight: bold;
     letter-spacing: 0.5px;
 }
+.feed-status.verified {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+}
+
+.feed-status.stale {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.feed-status.rejected {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+}
