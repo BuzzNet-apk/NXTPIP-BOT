@@ -266,12 +266,6 @@ function checkMarketPrice(price, feedId) {
         setFeedStatus(feedId, "rejected", "🔴 INVALID PRICE");
         return false;
     }
-document.getElementById("timestampTest").textContent =
-    "Timestamp validation: " +
-    (validateTimestamp(new Date().toISOString()) ? "PASS ✅" : "FAIL ❌");
-    setFeedStatus(feedId, "", "🟡 UNVERIFIED");
-    return true;
-}
 
 // Keep feeds unverified until real validation is completed.
 setFeedStatus("eurusdFeedStatus", "", "🟡 UNVERIFIED");
@@ -288,6 +282,12 @@ document.getElementById("zeroTest").textContent =
 
 document.getElementById("invalidTest").textContent =
     "Invalid text: " + (!validatePrice("hello") ? "PASS ✅" : "FAIL ❌");
+    document.getElementById("timestampTest").textContent =
+    "Timestamp validation: " +
+    (validateTimestamp(new Date().toISOString()) ? "PASS ✅" : "FAIL ❌");
+    setFeedStatus(feedId, "", "🟡 UNVERIFIED");
+    return true;
+}
 </script>
 </body>
 </html>
