@@ -265,7 +265,9 @@ function checkMarketPrice(price, feedId) {
         setFeedStatus(feedId, "rejected", "🔴 INVALID PRICE");
         return false;
     }
-
+document.getElementById("timestampTest").textContent =
+    "Timestamp validation: " +
+    (validateTimestamp(new Date().toISOString()) ? "PASS ✅" : "FAIL ❌");
     setFeedStatus(feedId, "", "🟡 UNVERIFIED");
     return true;
 }
