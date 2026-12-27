@@ -279,7 +279,23 @@ function checkMarketPrice(price, feedId) {
         setFeedStatus(feedId, "rejected", "🔴 INVALID PRICE");
         return false;
     }
+function validatePriceJump(previousPrice, currentPrice, maxChangePercent = 3) {
+    const previous = Number(previousPrice);
+    const current = Number(currentPrice);
 
+    if (
+        !Number.isFinite(previous) ||
+        !Number.isFinite(current) ||
+        previous <= 0 ||
+        current <= 0
+    ) {
+        return false;
+    }
+
+    const change = Math.abs((current - previous) / previous) * 100;
+
+    return change <= maxChangePercent;
+}
     setFeedStatus(feedId, "", "🟡 UNVERIFIED");
     return true;
 }
