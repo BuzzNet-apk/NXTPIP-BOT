@@ -259,7 +259,19 @@ function validateTimestamp(timestamp, maxAgeSeconds = 120) {
 
     return age >= 0 && age <= maxAgeSeconds;
 }
+function validateCandle(open, high, low, close) {
+    const values = [open, high, low, close].map(Number);
 
+    if (!values.every(value => Number.isFinite(value) && value > 0)) {
+        return false;
+    }
+
+    const [o, h, l, c] = values;
+
+    return h >= Math.max(o, c) &&
+           l <= Math.min(o, c) &&
+           h >= l;
+        }
 function checkMarketPrice(price, feedId) {
     if (!validatePrice(price)) {
         setFeedStatus(feedId, "rejected", "🔴 INVALID PRICE");
