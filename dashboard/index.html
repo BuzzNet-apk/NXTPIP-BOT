@@ -65,6 +65,8 @@
     <p id="futureTest">Checking...</p> 
     <p id="validCandleTest">Checking...</p>
     <p id="invalidCandleTest">Checking...</p>       
+    <p id="normalJumpTest">Checking...</p>
+    <p id="abnormalJumpTest">Checking...</p>
 </div>
             <section class="markets" id="markets"> 
             <h2>Market Watch</h2>
@@ -336,6 +338,13 @@ document.getElementById("validCandleTest").textContent =
 document.getElementById("invalidCandleTest").textContent =
     "Invalid candle: " +
     (!validateCandle(100, 95, 90, 105) ? "PASS ✅" : "FAIL ❌");
+document.getElementById("normalJumpTest").textContent =
+    "Normal price movement: " +
+    (validatePriceJump(100, 101) ? "PASS ✅" : "FAIL ❌");
+
+document.getElementById("abnormalJumpTest").textContent =
+    "Abnormal price movement: " +
+    (!validatePriceJump(100, 105) ? "PASS ✅" : "FAIL ❌");
 </script>
 </body>
 </html>
