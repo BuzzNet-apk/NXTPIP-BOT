@@ -230,21 +230,23 @@ function updateUgandaClock() {
 updateUgandaClock();
 setInterval(updateUgandaClock, 1000);
     </script>
-    <script>
+<script>
 function setFeedStatus(feedId, status, message) {
     const element = document.getElementById(feedId);
 
     if (!element) return;
 
     element.classList.remove("verified", "stale", "rejected");
-    element.classList.add(status);
+
+    if (status) {
+        element.classList.add(status);
+    }
+
     element.textContent = message;
 }
 
-// Keep every feed unverified until real validation is completed.
 function validatePrice(price) {
     const value = Number(price);
-
     return Number.isFinite(value) && value > 0;
 }
 
@@ -257,16 +259,22 @@ function checkMarketPrice(price, feedId) {
     setFeedStatus(feedId, "", "🟡 UNVERIFIED");
     return true;
 }
-     function checkMarketPrice(price, feedId) {
-    if (!validatePrice(price)) {
-        setFeedStatus(feedId, "rejected", "🔴 INVALID PRICE");
-        return false;
-    }
 
-    setFeedStatus(feedId, "", "🟡 UNVERIFIED");
-    return true;
-}
-    </script>   
-    </script>
+// Keep feeds unverified until real validation is completed.
+setFeedStatus("eurusdFeedStatus", "", "🟡 UNVERIFIED");
+setFeedStatus("xauusdFeedStatus", "", "🟡 UNVERIFIED");
+setFeedStatus("btcusdFeedStatus", "", "🟡 UNVERIFIED");
+setFeedStatus("nas100FeedStatus", "", "🟡 UNVERIFIED");
+
+// Visible validation tests
+document.getElementById("validTest").textContent =
+    "Valid price: " + (validatePrice(1.0750) ? "PASS ✅" : "FAIL ❌");
+
+document.getElementById("zeroTest").textContent =
+    "Zero price: " + (!validatePrice(0) ? "PASS ✅" : "FAIL ❌");
+
+document.getElementById("invalidTest").textContent =
+    "Invalid text: " + (!validatePrice("hello") ? "PASS ✅" : "FAIL ❌");
+</script>
 </body>
 </html>
