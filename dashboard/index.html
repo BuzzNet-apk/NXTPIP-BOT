@@ -224,5 +224,22 @@ function updateUgandaClock() {
 updateUgandaClock();
 setInterval(updateUgandaClock, 1000);
     </script>
+    <script>
+function setFeedStatus(feedId, status, message) {
+    const element = document.getElementById(feedId);
+
+    if (!element) return;
+
+    element.classList.remove("verified", "stale", "rejected");
+    element.classList.add(status);
+    element.textContent = message;
+}
+
+// Keep every feed unverified until real validation is completed.
+setFeedStatus("eurusdFeedStatus", "", "🟡 UNVERIFIED");
+setFeedStatus("xauusdFeedStatus", "", "🟡 UNVERIFIED");
+setFeedStatus("btcusdFeedStatus", "", "🟡 UNVERIFIED");
+setFeedStatus("nas100FeedStatus", "", "🟡 UNVERIFIED");
+    </script>
 </body>
 </html>
