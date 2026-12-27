@@ -282,12 +282,12 @@ document.getElementById("zeroTest").textContent =
 
 document.getElementById("invalidTest").textContent =
     "Invalid text: " + (!validatePrice("hello") ? "PASS ✅" : "FAIL ❌");
-    document.getElementById("timestampTest").textContent =
+
+document.getElementById("timestampTest").textContent =
     "Timestamp validation: " +
     (validateTimestamp(new Date().toISOString()) ? "PASS ✅" : "FAIL ❌");
     setFeedStatus(feedId, "", "🟡 UNVERIFIED");
     return true;
-}
 </script>
 </body>
 </html>
